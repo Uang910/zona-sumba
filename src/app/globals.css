@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f5f1e9;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(255, 252, 245, 0.9) 0%, transparent 45%),
+      radial-gradient(circle at 88% 18%, rgba(209, 236, 236, 0.35) 0%, transparent 42%),
+      radial-gradient(circle at 50% 95%, rgba(236, 230, 218, 0.6) 0%, transparent 50%);
+    color: #142426;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .dark body {
+    background-color: #0d1618;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(27, 110, 114, 0.16) 0%, transparent 48%),
+      radial-gradient(circle at 88% 18%, rgba(33, 130, 133, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(15, 36, 40, 0.85) 0%, transparent 55%);
+    color: #f2efe8;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+  }
+
+  /* Smooth theme transitions on interactive & container elements */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-[#FAF8F4]/95 dark:bg-[#152326]/95 backdrop-blur-md border border-white/80 dark:border-teal-900/60 rounded-3xl shadow-soft dark:shadow-[0_14px_36px_-10px_rgba(0,0,0,0.48)] transition-all duration-300;
+  }
+
+  .surface-card-hover {
+    @apply surface-card hover:shadow-card dark:hover:border-teal-700/70 hover:-translate-y-0.5;
+  }
+
+  .teal-pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-600 dark:bg-teal-500 px-5 py-2.5 text-sm font-semibold text-white shadow-teal transition-all duration-200 hover:bg-teal-700 dark:hover:bg-teal-400 dark:hover:text-ink-900 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0D1618];
+  }
+
+  .sand-pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF8F4] dark:bg-[#1B2C30] border border-sand-200 dark:border-teal-800/70 px-4 py-2 text-sm font-semibold text-ink-900 dark:text-sand-100 shadow-sm transition-all duration-200 hover:bg-sand-100 dark:hover:bg-[#22373C] hover:border-teal-200 dark:hover:border-teal-600 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0D1618];
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
